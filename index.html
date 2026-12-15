@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity Web Player | 豆レース</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  <!-- CoffeeBeanGP responsive PWA v44 -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120b08">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./coffee-icon-192.png">
+<style id="coffee-gp-fit-v44">html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important;overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%;}body{position:fixed!important;inset:0!important;}#coffee-gp-viewport{position:fixed!important;left:var(--cgp-left,0px)!important;top:var(--cgp-top,0px)!important;right:auto!important;bottom:auto!important;width:100%;height:100%;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden!important;background:#000;}#unity-container,#unity-container.unity-desktop,#unity-container.unity-mobile{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important;flex:0 0 auto!important;width:var(--cgp-w,min(100vw,56.25vh))!important;height:var(--cgp-h,min(100vh,177.7777778vw))!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important;}#unity-fullscreen-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;}#unity-canvas{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;background:#000!important;touch-action:none!important;outline:none;}#unity-footer,#unity-fullscreen-button,#unity-build-title{display:none!important;}#unity-loading-bar{z-index:3;}</style>
+<script>(function(){function fit(){const v=document.getElementById('coffee-gp-viewport');if(!v)return;const vv=window.visualViewport;const w=vv?vv.width:document.documentElement.clientWidth,h=vv?vv.height:document.documentElement.clientHeight;v.style.width=w+'px';v.style.height=h+'px';v.style.setProperty('--cgp-left',(vv?vv.offsetLeft:0)+'px');v.style.setProperty('--cgp-top',(vv?vv.offsetTop:0)+'px');const p=getComputedStyle(v);const aw=Math.max(0,w-parseFloat(p.paddingLeft)-parseFloat(p.paddingRight)),ah=Math.max(0,h-parseFloat(p.paddingTop)-parseFloat(p.paddingBottom));const rw=Math.min(aw,ah*9/16);v.style.setProperty('--cgp-w',rw+'px');v.style.setProperty('--cgp-h',(rw*16/9)+'px');}function setup(){const metas=document.querySelectorAll('meta[name=viewport]');if(metas.length){metas[0].content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';for(let i=1;i<metas.length;i++)metas[i].remove();}const c=document.getElementById('unity-container');if(!c)return;let v=document.getElementById('coffee-gp-viewport');if(!v){v=document.createElement('div');v.id='coffee-gp-viewport';c.parentNode.insertBefore(v,c);v.appendChild(c);}fit();}window.coffeeGPFit=setup;window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('DOMContentLoaded',setup);if(document.readyState!=='loading')setup();})();</script>
+<script id="coffee-gp-startup-v33">
+(function(){
+const build='20261215055706131';let resolved=false,failed=false;
+function panel(){let e=document.getElementById('coffee-gp-status');if(!e){e=document.createElement('div');e.id='coffee-gp-status';e.style.cssText='position:fixed;z-index:2147483647;inset:0;background:#170e09;color:#f5dfad;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;font:600 18px system-ui,sans-serif;white-space:pre-wrap;overflow:auto;';document.body.appendChild(e);}return e;}
+function show(text,error){if(error)failed=true;const e=panel();e.textContent='COFFEE BEAN GRAND PRIX\nv4.4 / '+build+'\n\n'+text;if(error){const b=document.createElement('button');b.textContent='Reload / 再読み込み';b.style.cssText='margin-top:22px;padding:14px 24px;font:inherit;';b.onclick=function(){const u=new URL(location.href);u.searchParams.set('reload',Date.now());location.replace(u.href);};e.appendChild(b);}}
+function fail(e){show('Web startup error / 起動エラー\n'+String(e&&e.message||e||'Unknown error'),true);}
+function ready(){resolved=true;if(!failed){const e=document.getElementById('coffee-gp-status');if(e)e.remove();}if(new URLSearchParams(location.search).has('diagnostic')){const e=document.createElement('div');e.style.cssText='position:fixed;z-index:2147483646;top:0;left:0;background:#170e09;color:#fff;padding:5px;font:12px monospace;pointer-events:none;';e.textContent='v4.4 / '+build+' / engine ready (game UI not verified)';document.body.appendChild(e);}}
+window.coffeeGPVersioned=function(url){if(!url)return url;const u=new URL(url,location.href);u.searchParams.set('cgpbuild',build);return u.href;};
+window.coffeeGPCreateUnityInstance=function(canvas,config,progress){
+ if(window.coffeeGPFit)window.coffeeGPFit();config.matchWebGLToCanvasSize=true;delete config.devicePixelRatio;
+ for(const k of ['dataUrl','frameworkUrl','codeUrl','symbolsUrl','workerUrl'])if(config[k])config[k]=window.coffeeGPVersioned(config[k]);
+ try{return createUnityInstance(canvas,config,function(p){if(!failed)show('Loading game / 読み込み中 '+Math.round(p*100)+'%',false);if(progress)progress(p);}).then(function(instance){ready();return instance;}).catch(function(e){fail(e);throw e;});}catch(e){fail(e);return Promise.reject(e);}
+};
+window.addEventListener('error',function(e){if(!resolved&&!failed){if(e.target&&e.target.tagName==='SCRIPT')fail('Script failed: '+e.target.src);else if(e.message)fail(e.message);}},true);
+window.addEventListener('unhandledrejection',function(e){if(!resolved&&!failed)fail(e.reason);});
+function begin(){if(!resolved&&!failed)show('Preparing Web game / 起動準備中',false);setTimeout(function(){if(!resolved&&!failed)show('Still loading. If this persists, check the network and reload.\n読み込みが終わらない場合は通信を確認してください。',false);},30000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin);else begin();
+})();
+</script>
+</head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <div id="unity-fullscreen-container">
+        <canvas id="unity-canvas" width="1080" height="1920" tabindex="-1"></canvas>
+        <div id="unity-loading-container">
+          <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+            <div id="unity-progress-bar-empty">
+              <div id="unity-progress-bar-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">豆レース</div>
+      </div>
+    </div>
+    <script>
+      let canvas = document.querySelector("#unity-canvas");
+      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
+
+      // Shows a temporary message banner/ribbon for a few seconds, or
+      // a permanent error message on top of the canvas if type=='error'.
+      // If type=='warning', a yellow highlight color is used.
+      // Modify or remove this function to customize the visually presented
+      // way that non-critical warnings and error messages are presented to the
+      // user.
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/豆レーシング.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/豆レーシング.data.unityweb",
+        frameworkUrl: buildUrl + "/豆レーシング.framework.js.unityweb",
+        codeUrl: buildUrl + "/豆レーシング.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+
+        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
+        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
+        // explicitly point to the element tree root that is displayed in fullscreen mode.
+        fullscreenElementID: "unity-fullscreen-container",
+
+        companyName: "DefaultCompany",
+        productName: "豆レース",
+        productVersion: "1.0",
+        showBanner: unityShowBanner,
+        // errorHandler: function(err, url, line) {
+        //    alert("error " + err + " occurred at line " + line);
+        //    // Return 'true' if you handled this error and don't want Unity
+        //    // to process it further, 'false' otherwise.
+        //    return true;
+        // },
+      };
+
+      // By default, Unity keeps WebGL canvas render target size matched with
+      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+      // Set this to false if you want to decouple this synchronization from
+      // happening inside the engine, and you would instead like to size up
+      // the canvas DOM size and WebGL render target sizes yourself.
+      // config.matchWebGLToCanvasSize = false;
+
+      // If you would like all file writes inside Unity Application.persistentDataPath
+      // directory to automatically persist so that the contents are remembered when
+      // the user revisits the site the next time, uncomment the following line:
+      // config.autoSyncPersistentDataPath = true;
+      // This autosyncing is currently not the default behavior to avoid regressing
+      // existing user projects that might rely on the earlier manual
+      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
+      // expected to change.
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        // Mobile device style: fill the whole browser client area with the game canvas:
+
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+        // To lower canvas resolution on mobile devices to gain some
+        // performance, uncomment the following line:
+        // config.devicePixelRatio = 1;
+
+
+      } else {
+        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
+        fullscreenContainer.style.width = "1080px";
+        fullscreenContainer.style.height = "1920px";
+      }
+
+
+      var script = document.createElement("script");
+      script.src = coffeeGPVersioned(loaderUrl);
+      script.onload = () => {
+        const loadingContainer = document.querySelector("#unity-loading-container");
+        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+
+        coffeeGPCreateUnityInstance(canvas, config, (progress) => {
+          if (progress < 1) {
+            loadingContainer.style.display = "block";
+            progressBarFull.style.width = 100 * progress + "%";
+          } else {
+            loadingContainer.style.display = "none";
+          }
+        }).then((unityInstance) => {
+                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                  unityInstance.SetFullscreen(1);
+                };
+
+              }).catch((message) => {
+                alert(message);
+              });
+            };
+
+      document.body.appendChild(script);
+
+    </script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.warn));}</script>
+</body>
+</html>
